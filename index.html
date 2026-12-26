@@ -7,341 +7,141 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-<link rel="preconnect" href="https://sonujson-v5.pages.dev">
-<link rel="dns-prefetch" href="https://sonujson-v5.pages.dev">
-<link rel="preconnect" href="https://www.jiotv.com/">
-<link rel="dns-prefetch" href="https://www.jiotv.com/">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/5.2.0/controls.min.css">
+<link rel="preconnect" href="https://sportlinkxambani.pages.dev">
+<link rel="dns-prefetch" href="https://sportlinkxambani.pages.dev">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html,body{
-  width:100%;height:100%;background:#0a0a0a;overflow:hidden;
-  font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
-}
-#overlay{
-  position:fixed;inset:0;background:#0a0a0a;z-index:9999;
-  display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:16px
-}
-#overlay svg{animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#overlay p{
-  color:#505050;font-size:12px;letter-spacing:.5px;
-  text-align:center;padding:0 24px;font-weight:500
-}
-#channel-list{
-  position:fixed;inset:0;background:#0a0a0a;z-index:9998;
-  display:none;flex-direction:column;overflow-y:auto;
-  padding:max(20px,env(safe-area-inset-top)) 16px
-           max(20px,env(safe-area-inset-bottom)) 16px
-}
-#ch-header{
-  display:flex;align-items:center;justify-content:center;
-  gap:10px;margin-bottom:20px;padding-bottom:14px;
-  border-bottom:1px solid #181818
-}
-.brand-dot{
-  width:8px;height:8px;border-radius:50%;background:#38bdf8;
-  flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,.55);
-  animation:brand-pulse 2.2s ease-in-out infinite
-}
-@keyframes brand-pulse{
-  0%,100%{opacity:1;box-shadow:0 0 8px rgba(56,189,248,.55)}
-  50%{opacity:.65;box-shadow:0 0 16px rgba(56,189,248,.85)}
-}
+html,body{width:100%;height:100%;background:#0a0a0a;overflow:hidden;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#overlay{position:fixed;inset:0;background:#0a0a0a;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+#overlay svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#overlay p{color:#888;font-size:13px;letter-spacing:.4px;text-align:center;padding:0 24px;font-weight:500}
+#channel-list{position:fixed;inset:0;background:#0a0a0a;z-index:9998;display:none;flex-direction:column;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom)) 16px}
+#ch-header{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #181818}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;flex-shrink:0;box-shadow:0 0 8px rgba(56,189,248,.55);animation:brand-pulse 2.2s ease-in-out infinite}
+@keyframes brand-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 #ch-header h1{color:#e0e0e0;font-size:15px;font-weight:600;letter-spacing:.8px}
-#ch-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
-  gap:10px
-}
-.ch-card{
-  background:#111;border:1px solid #1c1c1c;border-radius:10px;
-  padding:16px 12px;cursor:pointer;text-decoration:none;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;gap:10px;
-  transition:background .18s,border-color .18s,transform .12s;
-  -webkit-tap-highlight-color:transparent;min-height:120px
-}
-.ch-card:hover{background:#161616;border-color:#282828}
-.ch-card:active{transform:scale(.95);background:#1c1c1c}
-.ch-card:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ch-card{background:#111;border:1px solid #1c1c1c;border-radius:10px;padding:16px 12px;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;transition:background .18s,border-color .18s,transform .12s;-webkit-tap-highlight-color:transparent;min-height:120px;color:inherit}
+.ch-card:hover{background:#161616;border-color:#282828}.ch-card:active{transform:scale(.97);background:#1c1c1c}.ch-card:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
 .ch-card span{color:#d8d8d8;font-size:13px;font-weight:500;line-height:1.4}
-.ch-logo{
-  width:80px;height:45px;object-fit:contain;
-  border-radius:4px;flex-shrink:0;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))
-}
-.ch-logo-fallback{
-  width:80px;height:45px;border-radius:4px;
-  background:#1a1a1a;border:1px solid #2a2a2a;
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;font-weight:800;color:#38bdf8;
-  letter-spacing:1px;flex-shrink:0
-}
-@media(max-width:480px){
-  #ch-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
-  .ch-card{padding:12px 8px;min-height:100px;border-radius:8px}
-  .ch-logo,.ch-logo-fallback{width:64px;height:36px}
-  .ch-card span{font-size:11px}
-}
-#pc{
-  position:fixed;inset:0;background:#000;display:none;
-  align-items:center;justify-content:center;touch-action:manipulation
-}
-video{width:100%;height:100%;object-fit:contain;background:#000}
-video.mode-fill{object-fit:fill}
-video.mode-cover{object-fit:cover}
-#status{
-  position:fixed;
-  top:max(14px,env(safe-area-inset-top));
-  right:12%;
-  transform:translateY(-10px);
-  z-index:9997;
-  display:flex;align-items:center;gap:7px;
-  padding:6px 15px 6px 11px;
-  background:rgba(10,10,10,.92);
-  border:1px solid rgba(255,255,255,.07);
-  font-size:11.5px;font-weight:500;letter-spacing:.2px;
-  border-radius:24px;pointer-events:none;opacity:0;
-  transition:opacity .25s ease,transform .25s ease;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;
-  box-shadow:0 2px 14px rgba(0,0,0,.45)
-}
-#status.show{opacity:1;transform:translateY(0)}
-.st-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
-#status.ok   {color:#c0c0c0} #status.ok   .st-dot{background:#60a5fa}
-#status.live {color:#c8c8c8} #status.live .st-dot{background:#22d3a0;animation:dot-pulse 2s ease-in-out infinite}
-#status.warn {color:#fcd34d} #status.warn .st-dot{background:#fb923c;animation:dot-pulse 1s ease-in-out infinite}
-#status.err  {color:#fca5a5} #status.err  .st-dot{background:#f87171}
-@keyframes dot-pulse{
-  0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:.35;transform:scale(.55)}
-}
-.sp-btn{
-  background:transparent!important;border:none!important;
-  cursor:pointer!important;padding:0 8px!important;
-  opacity:.75;display:flex;align-items:center;justify-content:center;
-  height:100%;min-width:36px;
-  transition:opacity .15s,color .15s;
-  color:#fff!important;-webkit-tap-highlight-color:transparent
-}
-.sp-btn:hover{opacity:1}
-.sp-btn:active{opacity:1;transform:scale(.9)}
-.sp-btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px;border-radius:6px}
-.sp-btn.active{opacity:1;color:#38bdf8!important}
-.sp-fit-btn{padding:0 7px!important;min-width:auto!important}
-.fit-pill{
-  font-size:10px;font-weight:700;letter-spacing:.4px;
-  padding:3px 7px;border-radius:4px;line-height:1;
-  border:1.5px solid rgba(255,255,255,.28);
-  color:rgba(255,255,255,.8);
-  pointer-events:none;white-space:nowrap;
-  transition:border-color .2s,color .2s
-}
-.sp-fit-btn:hover      .fit-pill{border-color:rgba(255,255,255,.55);color:#fff}
-.sp-fit-btn.mode-fill  .fit-pill{border-color:#38bdf8;color:#38bdf8}
-.sp-fit-btn.mode-cover .fit-pill{border-color:#a78bfa;color:#a78bfa}
-.shaka-controls-container button{color:#fff!important}
-.shaka-video-container{background-color:#000!important}
-@media(max-width:380px){
-  .fit-pill{font-size:9px;padding:2px 5px}
-  .sp-btn{padding:0 5px!important}
-}
-</style>
-<style>
+.ch-logo{width:80px;height:45px;object-fit:contain;border-radius:4px;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.ch-logo-fallback{width:80px;height:45px;border-radius:4px;background:#1a1a1a;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#38bdf8;letter-spacing:1px;flex-shrink:0}
+#pc{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;touch-action:manipulation}
 #stream-frame{width:100%;height:100%;border:0;background:#000;display:block}
+#back{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));z-index:10001;border:1px solid #333;background:rgba(15,15,15,.88);color:#fff;padding:9px 13px;border-radius:8px;cursor:pointer;display:none}
+#status{position:fixed;top:max(14px,env(safe-area-inset-top));right:12%;z-index:9997;display:flex;align-items:center;gap:7px;padding:6px 15px 6px 11px;background:rgba(10,10,10,.92);border:1px solid rgba(255,255,255,.07);font-size:11.5px;font-weight:500;letter-spacing:.2px;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .25s ease;backdrop-filter:blur(14px);white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden}
+#status.show{opacity:1}.st-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;background:#22d3a0}
+@media(max-width:480px){#ch-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.ch-card{padding:12px 8px;min-height:100px;border-radius:8px}.ch-logo,.ch-logo-fallback{width:64px;height:36px}.ch-card span{font-size:11px}}
 </style>
-  <script data-cfasync="false" src="https://capitalhospitals.org/1/d04c20fa388b5c9ac94e9115e0313f64"></script>
+<script data-cfasync="false" src="https://capitalhospitals.org/1/d04c20fa388b5c9ac94e9115e0313f64"></script>
 </head>
 <body>
-<div id="overlay">
-  <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-    <circle cx="20" cy="20" r="16" stroke="#1a1a1a" stroke-width="4"/>
-    <path d="M20 4a16 16 0 0 1 16 16" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-  </svg>
-  <p id="loadMsg">Loading.....</p>
-</div>
+<div id="overlay"><svg width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#1a1a1a" stroke-width="4"/><path d="M20 4a16 16 0 0 1 16 16" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/></svg><p id="loadMsg">Fetching channels…</p></div>
 <div id="status"></div>
-<div id="channel-list">
-  <div id="ch-header"><span class="brand-dot"></span><h1>Live TV</h1></div>
-  <div id="ch-grid"></div>
-</div>
-<div id="pc">
-  <iframe id="stream-frame" title="Live Channel"
-    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-    allowfullscreen referrerpolicy="no-referrer" loading="eager"></iframe>
-</div>
+<button id="back" type="button">← Channels</button>
+<div id="channel-list"><div id="ch-header"><span class="brand-dot"></span><h1>Live TV</h1></div><div id="ch-grid"></div></div>
+<div id="pc"><iframe id="stream-frame" title="Live channel" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="no-referrer"></iframe></div>
 <script>
 (function(){
-  "use strict";
-
-  var API = "https://sportlinkxambani.pages.dev/Data.json";
-  var $overlay = document.getElementById("overlay");
-  var $loadMsg = document.getElementById("loadMsg");
-  var $status = document.getElementById("status");
-  var $list = document.getElementById("channel-list");
-  var $grid = document.getElementById("ch-grid");
-  var $pc = document.getElementById("pc");
-  var $frame = document.getElementById("stream-frame");
-  var statusTimer = null;
-  var channels = [];
-
-  function isNonEmpty(value){
-    return typeof value === "string" && value.trim().length > 0;
-  }
-
-  function setMsg(message){ $loadMsg.textContent = message; }
-  function hideOverlay(){ $overlay.style.display = "none"; }
-
-  function toast(message, type, duration){
-    $status.textContent = message;
-    $status.className = "show " + (type || "ok");
-    if(statusTimer) clearTimeout(statusTimer);
-    if(duration !== 0){
-      statusTimer = setTimeout(function(){
-        $status.className = "";
-        statusTimer = null;
-      }, duration || 4000);
+'use strict';
+var API='https://sportlinkxambani.pages.dev/Data.json';
+var $overlay=document.getElementById('overlay');
+var $loadMsg=document.getElementById('loadMsg');
+var $list=document.getElementById('channel-list');
+var $grid=document.getElementById('ch-grid');
+var $pc=document.getElementById('pc');
+var $frame=document.getElementById('stream-frame');
+var $back=document.getElementById('back');
+var $status=document.getElementById('status');
+function msg(s){$loadMsg.textContent=s;$overlay.style.display='flex';}
+function fail(s){msg(s);console.error('[CRICKCAST]',s);}
+function hideOverlay(){$overlay.style.display='none';}
+function isText(v){return typeof v==='string'&&v.trim().length>0;}
+function extractItems(root){
+  // Accept the current schema plus common wrappers/legacy roots, so a harmless
+  // wrapper change in the JSON does not blank the channel page.
+  var candidates=[root,root&&root.data,root&&root.result,root&&root.response,root&&root.payload];
+  for(var i=0;i<candidates.length;i++){
+    var node=candidates[i];
+    if(Array.isArray(node))return node;
+    if(node&&typeof node==='object'){
+      if(Array.isArray(node.iframes))return node.iframes;
+      if(Array.isArray(node.channels))return node.channels;
+      if(Array.isArray(node.items))return node.items;
     }
   }
-
-  function showError(message){
-    setMsg(message);
-    $overlay.style.display = "flex";
-    toast(message, "err", 0);
-  }
-
-  function getChannelId(){
-    return new URLSearchParams(window.location.search).get("id") || "";
-  }
-
-  async function loadData(){
-    var response = await fetch(API, {
-      cache: "no-store",
-      headers: { "Accept": "application/json" }
-    });
-    if(!response.ok) throw new Error("JSON request failed: HTTP " + response.status);
-
-    var data = await response.json();
-    if(!data || !Array.isArray(data.iframes)){
-      throw new Error("Invalid JSON: expected an iframes array");
-    }
-
-    channels = data.iframes.filter(function(item){
-      return item && item.id !== undefined &&
-        isNonEmpty(item.name) && isNonEmpty(item.iframeSrc);
-    }).map(function(item){
-      return {
-        id: String(item.id),
-        name: item.name.trim(),
-        iframeSrc: item.iframeSrc.trim(),
-        category: isNonEmpty(item.category) ? item.category.trim() : "Live TV",
-        logo: isNonEmpty(item.logourl) ? item.logourl.trim() : "",
-        updated_at: item.updated_at || ""
-      };
-    });
-
-    return channels;
-  }
-
-  function safeEmbedUrl(value){
-    var url = new URL(value);
-    if(url.protocol !== "https:") throw new Error("Embed URL must use HTTPS");
-    return url.href;
-  }
-
-  function renderList(items){
-    hideOverlay();
-    $grid.innerHTML = "";
-    var fragment = document.createDocumentFragment();
-
-    items.forEach(function(channel){
-      var card = document.createElement("a");
-      card.className = "ch-card";
-      card.href = "?id=" + encodeURIComponent(channel.id);
-      card.setAttribute("aria-label", "Watch " + channel.name);
-
-      var initials = channel.name.split(/\s+/).slice(0, 2)
-        .map(function(word){ return word.charAt(0) || ""; }).join("");
-
-      if(channel.logo){
-        var img = document.createElement("img");
-        img.className = "ch-logo";
-        img.src = channel.logo;
-        img.alt = channel.name;
-        img.loading = "lazy";
-        img.onerror = function(){
-          var fallback = document.createElement("div");
-          fallback.className = "ch-logo-fallback";
-          fallback.textContent = initials || "TV";
-          this.replaceWith(fallback);
-        };
-        card.appendChild(img);
-      } else {
-        var fallback = document.createElement("div");
-        fallback.className = "ch-logo-fallback";
-        fallback.textContent = initials || "TV";
-        card.appendChild(fallback);
-      }
-
-      var name = document.createElement("span");
-      name.textContent = channel.name;
-      card.appendChild(name);
-      fragment.appendChild(card);
-    });
-
-    $grid.appendChild(fragment);
-    $list.style.display = "flex";
-  }
-
-  function startPlayer(channel){
-    try {
-      var embedUrl = safeEmbedUrl(channel.iframeSrc);
-      document.title = channel.name + " | Live TV";
-      $list.style.display = "none";
-      $pc.style.display = "flex";
-      $overlay.style.display = "flex";
-      setMsg("Loading " + channel.name + "...");
-      toast("Connecting to " + channel.name + "...", "warn", 0);
-
-      $frame.onload = function(){
-        hideOverlay();
-        toast("Channel loaded", "live", 4000);
-      };
-      $frame.onerror = function(){ showError("Unable to load this channel."); };
-      $frame.src = embedUrl;
-    } catch(error) {
-      console.error("Embed URL error:", error);
-      showError("Invalid channel embed URL.");
+  if(root&&typeof root==='object'){
+    var keys=Object.keys(root);
+    for(var k=0;k<keys.length;k++){
+      if(Array.isArray(root[keys[k]])&&root[keys[k]].some(function(x){return x&&typeof x==='object'&&(x.iframeSrc||x.iframe_src);})){return root[keys[k]];}
     }
   }
-
-  async function main(){
-    var id = getChannelId();
-    try {
-      setMsg("Fetching Channels...");
-      var items = await loadData();
-      if(!items.length){ showError("No channels available."); return; }
-
-      if(!id){ renderList(items); return; }
-      var selected = items.find(function(item){ return item.id === id; });
-      if(!selected){ showError("Channel not found."); return; }
-      startPlayer(selected);
-    } catch(error) {
-      console.error("Channel loading failed:", error);
-      showError("Unable to load channels. Please check your connection.");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", main);
+  throw new Error('JSON loaded, but no channel array was found. Root keys: '+(root&&typeof root==='object'?Object.keys(root).join(', '):typeof root));
+}
+function normalize(items){
+  return items.map(function(ch,index){
+    if(!ch||typeof ch!=='object')return null;
+    var src=ch.iframeSrc||ch.iframe_src||ch.embedUrl||ch.embed_url||ch.url;
+    var name=ch.name||ch.title||ch.channelName||('Channel '+(index+1));
+    if(!isText(src))return null;
+    return {id:String(ch.id!==undefined?ch.id:(ch.slug||index)),name:String(name).trim(),iframeSrc:String(src).trim(),logo:ch.logourl||ch.logo||ch.logo_url||ch.image||'',category:ch.category||'Live TV'};
+  }).filter(Boolean);
+}
+async function loadData(){
+  var response=await fetch(API,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('JSON request failed: HTTP '+response.status);
+  var raw=await response.text();
+  var data;
+  try{data=JSON.parse(raw);}catch(e){throw new Error('The URL did not return valid JSON. Check Data.json contents.');}
+  var channels=normalize(extractItems(data));
+  if(!channels.length)throw new Error('JSON was found, but it contains no usable iframeSrc channel entries.');
+  return channels;
+}
+function initials(name){return String(name||'TV').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)||'';}).join('').toUpperCase();}
+function renderList(channels){
+  $grid.textContent='';
+  var fragment=document.createDocumentFragment();
+  channels.forEach(function(ch){
+    var card=document.createElement('button');card.type='button';card.className='ch-card';
+    if(isText(ch.logo)){
+      var img=document.createElement('img');img.className='ch-logo';img.src=ch.logo;img.alt=ch.name;img.loading='lazy';
+      img.onerror=function(){var fb=document.createElement('div');fb.className='ch-logo-fallback';fb.textContent=initials(ch.name);this.replaceWith(fb);};card.appendChild(img);
+    }else{var fb=document.createElement('div');fb.className='ch-logo-fallback';fb.textContent=initials(ch.name);card.appendChild(fb);}
+    var label=document.createElement('span');label.textContent=ch.name;card.appendChild(label);
+    card.addEventListener('click',function(){openChannel(ch);});fragment.appendChild(card);
+  });
+  $grid.appendChild(fragment);$list.style.display='flex';$pc.style.display='none';$back.style.display='none';hideOverlay();
+}
+function openChannel(ch){
+  var u;
+  try{u=new URL(ch.iframeSrc);if(u.protocol!=='https:')throw new Error('Only HTTPS embed URLs are allowed.');}
+  catch(e){fail('Invalid or unsupported embed URL for '+ch.name);return;}
+  document.title=ch.name+' | CRICKCAST';$list.style.display='none';$pc.style.display='flex';$back.style.display='block';
+  msg('Loading '+ch.name+'…');
+  $frame.onload=function(){hideOverlay();$status.textContent='● '+ch.name;$status.className='show';setTimeout(function(){$status.className='';},3500);};
+  $frame.onerror=function(){fail('The channel embed could not be loaded.');};
+  $frame.src=u.href;
+  var q=new URLSearchParams(location.search);q.set('id',ch.id);history.replaceState(null,'','?'+q.toString());
+}
+function showChannels(){
+  $frame.onload=null;$frame.src='about:blank';$pc.style.display='none';$back.style.display='none';$list.style.display='flex';hideOverlay();
+  var q=new URLSearchParams(location.search);q.delete('id');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));document.title='CRICKCAST | Live TV';
+}
+$back.addEventListener('click',showChannels);
+async function main(){
+  try{
+    msg('Fetching channels…');
+    var channels=await loadData();
+    var selected=new URLSearchParams(location.search).get('id');
+    if(selected){var found=channels.find(function(ch){return ch.id===selected;});if(found){openChannel(found);return;}}
+    renderList(channels);
+  }catch(e){console.error('Channel loading failed:',e);fail(e.message||'Unable to load channels. Please check your connection.');}
+}
+main();
 })();
 </script>
-
+<!--
 <script data-cfasync="false" src="https://czernik.org/14/9257cb8aecd376479e5a3c70dd104d1f"></script>
-
+-->
 </body>
 </html>
