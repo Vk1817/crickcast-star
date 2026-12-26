@@ -292,20 +292,43 @@ function keyModeOf(ch){
 }
 
 async function loadData(){
-  try {
-    var r = await fetch(API, {cache:"no-store", headers:{Accept:"application/json"}});
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    var d = await r.json();
-    if(!d || !Array.isArray(d.channels) || !d.channels.length) throw new Error("empty");
-    return d;
-  } catch(e) {
-    console.warn("API failed, using fallback data:", e);
-    return { channels: FALLBACK_CHANNELS };
-  }
+  var response = await fetch(API, {
+    method:"GET",
+    cache:"no-store",
+    headers:{"Accept":"application/json"}
+  });
+  if(!response.ok) throw new Error("Channel API returned HTTP " + response.status);
+
+  var payload = await response.json();
+  // Current sports.json format: { last_updated, announcement, channels:[...] }.
+  // Also tolerate a direct array or a wrapped channels array if the feed changes.
+  var source = Array.isArray(payload) ? payload :
+    (payload && Array.isArray(payload.channels) ? payload.channels :
+    (payload && payload.data && Array.isArray(payload.data.channels) ? payload.data.channels : []));
+
+  if(!source.length) throw new Error("The JSON feed contains no channels.");
+
+  var channels = source.map(function(item){
+    if(!item || typeof item !== "object") return null;
+    var id = item.id != null ? String(item.id).trim() : "";
+    var name = item.name != null ? String(item.name).trim() : "";
+    var streamUrl = item.stream_url || item.streamUrl || item.url || item.mpd || "";
+    if(!id || !name) return null;
+    return Object.assign({}, item, {
+      id:id,
+      name:name,
+      stream_url:typeof streamUrl === "string" ? streamUrl.trim() : "",
+      logo:item.logo || item.logo_url || item.image || item.icon || ""
+    });
+  }).filter(Boolean);
+
+  if(!channels.length) throw new Error("No valid channel entries were found in the JSON feed.");
+  return Object.assign({}, payload && !Array.isArray(payload) ? payload : {}, {channels:channels});
 }
 
 function renderList(channels){
   hideOverlay();
+  $grid.textContent = "";
   var f = document.createDocumentFragment();
   channels.forEach(function(ch){
     var a = document.createElement("a");
@@ -319,7 +342,7 @@ function renderList(channels){
       var img = document.createElement("img");
       img.className = "ch-logo";
       img.src = logoUrl;
-      img.alt = ch.name;
+      img.alt = ch.name || "TV channel";
       img.loading = "lazy";
       img.onerror = function() {
         this.style.display = "none";
@@ -688,7 +711,7 @@ async function main(){
     return;
   }
   if(!id){ renderList(data.channels); return; }
-  var ch = data.channels.find(function(c){ return c.id === id; });
+  var ch = data.channels.find(function(c){ return String(c.id) === String(id); });
   if(!ch){ errMsg("Channel Not Found."); return; }
   document.title = ch.name;
   await startPlayer(ch);
