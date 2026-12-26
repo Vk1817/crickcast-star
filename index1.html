@@ -3,16 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="author" content="CRICKCAST">
+<meta name="author" content="Sayan">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
-<title>CRICKCAST | Live Sports</title>
+<meta name="color-scheme" content="dark light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="dns-prefetch" href="https://json-v10.pages.dev/">
 <link rel="preconnect" href="https://json-v10.pages.dev/" crossorigin>
-<script data-cfasync="false" src="https://capitalhospitals.org/1/d04c20fa388b5c9ac94e9115e0313f64"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/5.3.8/controls.min.css">
 <style>
 :root{
@@ -21,7 +19,7 @@
   --ks-color:#147cf5;
   --ks-stroke:8
 }
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+\*,\*::before,\*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{
   width:100%;height:100%;background:#0a0a0a;overflow:hidden;
   font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -40,7 +38,7 @@ html,body{
 @keyframes ks-spin{to{transform:rotate(360deg)}}
 @keyframes ks-fade{0%,100%{opacity:1}50%{opacity:.18}}
 @media(prefers-reduced-motion:reduce){
-  #overlay svg{animation:ks-fade calc(var(--ks-speed) * 2) ease-in-out infinite}
+  #overlay svg{animation:ks-fade calc(var(--ks-speed) \* 2) ease-in-out infinite}
 }
 #overlay p{
   color:#686868;font-size:11px;letter-spacing:.8px;
@@ -147,7 +145,7 @@ video.mode-cover{object-fit:cover}
 #status.live .st-dot{background:#22d3a0}
 #status.warn {color:#f2c94c}
 #status.warn .st-dot{background:#fb923c}
-#status.show.warn .st-dot{animation:dot-pulse 1s ease-in-out infinite}
+#status.show\.warn .st-dot{animation:dot-pulse 1s ease-in-out infinite}
 #status.err  {color:#fca5a5}
 #status.err  .st-dot{background:#f87171}
 @keyframes dot-pulse{
@@ -194,9 +192,8 @@ video.mode-cover{object-fit:cover}
 </head>
 <body>
 
-
 <div id="overlay">
-  <svg viewBox="0 0 100 100" fill="none" xmlns="http ://www.w3.org/2000/svg" aria-label="Loading">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http\://www\.w3.org/2000/svg" aria-label="Loading">
     <defs>
       <linearGradient id="loadingGradient" x1="18" y1="78" x2="82" y2="20" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#d21cff" stop-opacity="0.25"/>
@@ -211,15 +208,13 @@ video.mode-cover{object-fit:cover}
   <p id="loadMsg" hidden>Loading</p>
 </div>
 
-
 <div id="status"></div>
-
 
 <div id="channel-list" aria-label="Channel selection">
   <main class="channel-shell">
     <header class="channel-header">
       <div>
-        <p class="channel-kicker">CRICKCAST · LIVE SPORTS</p>
+        <p class="channel-kicker">Live Channel Directory</p>
         <h1 id="ch-title">Select a channel</h1>
         <p class="channel-copy">Choose a live stream to begin watching.</p>
       </div>
@@ -233,7 +228,7 @@ video.mode-cover{object-fit:cover}
     <p id="ch-empty" hidden>No channels match your search.</p>
     <footer class="project-notice" aria-labelledby="project-notice-title">
       <p class="project-notice-label">Open-source client interface</p>
-      <h2 id="project-notice-title">CRICKCAST Live Channel Directory</h2>
+      <h2 id="project-notice-title">Built for self-hosting and embedding.</h2>
       <p>The source code for this interface is available under the <a href="https://cdn-v10.pages.dev/LICENSE" target="_blank" rel="noopener">MIT License</a>. You may use, copy, modify, distribute, sublicense, and embed the code in your own projects, provided that the license notice is retained.</p>
       <details>
         <summary>Embedding and content notice</summary>
@@ -247,20 +242,16 @@ video.mode-cover{object-fit:cover}
   </main>
 </div>
 
-
 <div id="pc">
   <video id="v" playsinline webkit-playsinline preload="none" muted x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
 </div>
-
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/5.3.8/shaka-player.ui.min.js"></script>
 <script>
 (function(){
 "use strict";
 
-
-var API = "https://json-v10.pages.dev/Data/sports.json";
-
+var API = "https\://json-v10.pages.dev/Data/sports.json";
 
 var $overlay = document.getElementById("overlay");
 var $loadMsg = document.getElementById("loadMsg");
@@ -271,22 +262,18 @@ var $pc      = document.getElementById("pc");
 var $vid     = document.getElementById("v");
 var _stTmr   = null;
 
-
 var CFG = {buf:15, reBuf:2, behind:20, delay:6, bwEst:1500000};
-
 
 var FITS       = ["contain","fill","cover"];
 var FIT_LABELS = {contain:"Fit", fill:"Fill", cover:"Zoom"};
-
 
 $status.innerHTML = '<span class="st-dot"></span><span class="st-txt"></span>';
 var $stTxt = $status.lastChild;
 var _lastMsg = "";
 var _lastCls = "";
 
-
 function toast(msg, type, dur){
-  var cls = "show " + (type || "ok");
+  var cls = "show " + (type \|\| "ok");
   if(msg !== _lastMsg){ $stTxt.textContent = msg; _lastMsg = msg; }
   if(cls !== _lastCls){ $status.className = cls; _lastCls = cls; }
   if(_stTmr){ clearTimeout(_stTmr); _stTmr = null; }
@@ -295,31 +282,74 @@ function toast(msg, type, dur){
       $status.classList.remove("show");
       _lastCls = "";
       _stTmr = null;
-    }, dur || 4000);
+    }, dur \|\| 4000);
   }
 }
 
-
 function setMsg(m)    { if($loadMsg) $loadMsg.textContent = m; }
 function hideOverlay(){ if($overlay) $overlay.style.display = "none"; }
-function getChId()    { return new URLSearchParams(location.search).get("id") || ""; }
+function getChId()    { return new URLSearchParams(location.search).get("id") \|\| ""; }
 
+function rawCookie(c){
+  return c && c.startsWith("__hdnea__=") ? c.slice(10) : (c \|\| "");
+}
+function withCookie(u, r){
+  if(!u \|\| !r) return u;
+  if(u.indexOf("__hdnea__") !== -1) return u;
+  return u + (u.indexOf("?") !== -1 ? "&" : "?") + "__hdnea__=" + r;
+}
+
+function isNonEmpty(v){
+  return typeof v === "string" && v.trim().length > 0;
+}
+
+function normalizeKidKey(kid, key){
+  if(!isNonEmpty(kid) \|\| !isNonEmpty(key)) return null;
+  return {
+    kid: kid.trim().toLowerCase(),
+    key: key.trim().toLowerCase()
+  };
+}
+
+function buildClearKeys(ch){
+  var out = {};
+  if(Array.isArray(ch.sonuxs) && ch.sonuxs.length > 0){
+    ch.sonuxs.forEach(function(entry){
+      if(typeof entry !== "string") return;
+      var parts = entry.split(":");
+      if(parts.length < 2) return;
+      var pair = normalizeKidKey(parts[0], parts[1]);
+      if(pair) out[pair.kid] = pair.key;
+    });
+    if(Object.keys(out).length > 0) return out;
+  }
+  var single = normalizeKidKey(ch.key_id, ch.key);
+  if(single) out[single.kid] = single.key;
+  return out;
+}
+
+function keyModeOf(ch){
+  var hasMulti  = Array.isArray(ch.sonuxs) && ch.sonuxs.length > 0;
+  var hasSingle = isNonEmpty(ch.key_id) && isNonEmpty(ch.key);
+  if(hasMulti && hasSingle) return "mixed";
+  if(hasMulti)              return "multi";
+  if(hasSingle)             return "single";
+  return "none";
+}
 
 async function loadData(){
   var r = await fetch(API, {cache:"no-store", headers:{Accept:"application/json"}});
   if(!r.ok) throw new Error("HTTP " + r.status);
   var d = await r.json();
-  if(!d || !Array.isArray(d.channels) || !d.channels.length) throw new Error("empty");
+  if(!d \|\| !Array.isArray(d.channels) \|\| !d.channels.length) throw new Error("empty");
   return d;
 }
-
 
 function renderList(channels){
   hideOverlay();
   var $count = document.getElementById("ch-count");
   var $search = document.getElementById("channel-search");
   var $empty = document.getElementById("ch-empty");
-
 
   function draw(items){
     var f = document.createDocumentFragment();
@@ -329,12 +359,12 @@ function renderList(channels){
       var num = document.createElement("span");
       var name = document.createElement("span");
       a.className = "ch-card";
-      a.href = "?id=" + encodeURIComponent(String(ch.id));
+      a.href = "?id=" + encodeURIComponent(ch.id);
       a.setAttribute("role", "listitem");
       num.className = "ch-num";
       num.textContent = i + 1;
       name.className = "ch-name";
-      name.textContent = ch.name || "Untitled channel";
+      name.textContent = ch.name \|\| "Untitled channel";
       a.appendChild(num);
       a.appendChild(name);
       f.appendChild(a);
@@ -343,22 +373,19 @@ function renderList(channels){
     if($empty) $empty.hidden = items.length !== 0;
   }
 
-
   function filter(){
     var query = ($search && $search.value ? $search.value : "").trim().toLowerCase();
     var items = query ? channels.filter(function(ch){
-      return String(ch.name || "").toLowerCase().indexOf(query) !== -1;
+      return String(ch.name \|\| "").toLowerCase().indexOf(query) !== -1;
     }) : channels;
     if($count) $count.textContent = items.length + (items.length === 1 ? " channel" : " channels");
     draw(items);
   }
 
-
   if($search) $search.addEventListener("input", filter);
   filter();
   $list.style.display = "block";
 }
-
 
 function errMsg(msg){
   setMsg(msg);
@@ -366,21 +393,19 @@ function errMsg(msg){
   toast(msg, "err", 0);
 }
 
-
 function shakaErrStr(e){
   if(!e) return "Playback Error";
   var cat = {1:"Network",2:"Text",3:"Media",4:"Manifest",5:"Stream",6:"DRM",7:"Player"};
-  var s = (cat[e.category] || "Error") + " " + e.category + ":" + e.code;
+  var s = (cat[e.category] \|\| "Error") + " " + e.category + ":" + e.code;
   if(e.data && e.data[0] && typeof e.data[0] === "string")
     s += " — " + e.data[0].slice(0, 72);
   return s;
 }
 
-
 function ratioLabel(w, h){
-  if(!w || !h) return "—";
+  if(!w \|\| !h) return "—";
   function gcd(a, b){ return b ? gcd(b, a % b) : a; }
-  var g = gcd(w, h) || 1, rw = w/g, rh = h/g;
+  var g = gcd(w, h) \|\| 1, rw = w/g, rh = h/g;
   var named = {
     "16:9":16/9, "4:3":4/3, "21:9":21/9, "1:1":1,
     "9:16":9/16, "3:2":3/2, "5:4":5/4, "2:1":2
@@ -395,11 +420,9 @@ function ratioLabel(w, h){
   return real.toFixed(2) + ":1";
 }
 
-
 function injectControls(container, vid){
   var panel = container.querySelector(".shaka-controls-button-panel");
   if(!panel) return false;
-
 
   var anchor = panel.querySelector(".shaka-fullscreen-button");
   var fitIdx  = 0;
@@ -409,10 +432,8 @@ function injectControls(container, vid){
   fitBtn.setAttribute("aria-label", "Cycle Video Fit Mode");
   fitBtn.innerHTML = '<span class="fit-pill">—</span>';
 
-
   if(anchor) panel.insertBefore(fitBtn, anchor);
   else       panel.appendChild(fitBtn);
-
 
   var currentRatio = "—";
   function applyFit(i){
@@ -428,19 +449,16 @@ function injectControls(container, vid){
     if(pill) pill.textContent = (m === "contain") ? currentRatio : FIT_LABELS[m];
   }
 
-
   fitBtn.addEventListener("click", function(e){
     e.stopPropagation();
     applyFit((fitIdx + 1) % FITS.length);
   });
 
-
   ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){
     document.addEventListener(ev, function(){
-      if(!(document.fullscreenElement || document.webkitFullscreenElement)) applyFit(0);
+      if(!(document.fullscreenElement \|\| document.webkitFullscreenElement)) applyFit(0);
     });
   });
-
 
   var _ratioTries = 0;
   function updateRatio(){
@@ -456,7 +474,6 @@ function injectControls(container, vid){
     }
   }
 
-
   vid.addEventListener("loadedmetadata", function(){ _ratioTries = 0; updateRatio(); });
   vid.addEventListener("resize", updateRatio);
   vid.addEventListener("timeupdate", function onFirstFrame(){
@@ -465,79 +482,328 @@ function injectControls(container, vid){
   });
   updateRatio();
 
-
   return true;
 }
 
-
 async function startPlayer(ch){
-  var url = ch && typeof ch.stream_url === "string" ? ch.stream_url.trim() : "";
-  if(!url){
-    errMsg("This channel has no stream_url in the JSON file.");
-    return;
-  }
   $pc.style.display = "flex";
   shaka.polyfill.installAll();
-  if(!shaka.Player.isBrowserSupported()){
-    errMsg("Browser Not Supported.");
+  if(!shaka.Player.isBrowserSupported()){ errMsg("Browser Not Supported."); return; }
+
+  var player = new shaka.Player();
+  await player.attach($vid);
+
+  new shaka.ui.Overlay(player, $pc, $vid).configure({
+    controlPanelElements:[
+      "play_pause","mute","volume",
+      "time_and_duration","spacer",
+      "quality","picture_in_picture","fullscreen"
+    ],
+    seekBarColors:{
+      base:    "#B80018",
+      buffered:"#DEAA0D",
+      played:  "#0E9101"
+    }
+  });
+
+  var _injectCount = 0;
+  (function tryInject(){
+    if(injectControls($pc, $vid)) return;
+    if(++_injectCount < 5) setTimeout(tryInject, 150);
+  })();
+
+  var cookie  = ch.cookie;
+  var raw     = rawCookie(cookie);
+  var url     = ch.stream_url;
+  var drmKeys = buildClearKeys(ch);
+
+  if(Object.keys(drmKeys).length === 0){
+    toast("No DRM Keys · Stream Blocked","err",0);
     return;
   }
 
-  var player = new shaka.Player();
-  try{
-    await player.attach($vid);
-    var overlay = new shaka.ui.Overlay(player, $pc, $vid);
-    overlay.configure({
-      controlPanelElements:[
-        "play_pause","mute","volume",
-        "time_and_duration","spacer",
-        "quality","picture_in_picture","fullscreen"
-      ],
-      seekBarColors:{
-        base:"#B80018",
-        buffered:"#DEAA0D",
-        played:"#0E9101"
-      }
-    });
-    var injectCount = 0;
-    (function tryInject(){
-      if(injectControls($pc, $vid)) return;
-      if(++injectCount < 5) setTimeout(tryInject,150);
-    })();
-
-    player.configure({
-      preferredAudioLanguage:"",
-      preferredAudioCodecs:["mp4a.40.2","mp4a.40.5","ac-3","ec-3","opus","flac"],
+  function buildCfg(){
+    return {
+      preferredAudioLanguage: '',
+      preferredAudioCodecs: ['mp4a.40.2','mp4a.40.5','ac-3','ec-3','opus','flac'],
+      drm:{ clearKeys: drmKeys },
       manifest:{
-        defaultPresentationDelay:6,
+        defaultPresentationDelay:CFG.delay,
         ignoreTextStreamFailures:true,
-        retryParameters:{maxAttempts:4,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:15000}
+        retryParameters:{maxAttempts:5,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:15000,connectionTimeout:8000,stallTimeout:8000}
       },
       streaming:{
         lowLatencyMode:false,
-        bufferingGoal:15,
-        rebufferingGoal:2,
-        bufferBehind:20,
-        retryParameters:{maxAttempts:4,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:15000}
+        bufferingGoal:CFG.buf,
+        rebufferingGoal:CFG.reBuf,
+        bufferBehind:CFG.behind,
+        safeSeekOffset:4,
+        stallEnabled:true,
+        stallThreshold:2,
+        stallSkip:.1,
+        jumpLargeGaps:true,
+        retryParameters:{maxAttempts:6,baseDelay:400,backoffFactor:1.7,fuzzFactor:.5,timeout:15000,connectionTimeout:8000,stallTimeout:6000}
       },
-      abr:{enabled:true}
-    });
+      abr:{
+        enabled:true,
+        defaultBandwidthEstimate:CFG.bwEst,
+        switchInterval:6,
+        bandwidthUpgradeTarget:.75,
+        bandwidthDowngradeTarget:.95
+      }
+    };
+  }
 
-    player.addEventListener("error",function(ev){
-      toast(shakaErrStr(ev.detail),"err",6000);
-    });
+  player.configure(buildCfg());
+
+  var audioFixed = false;
+  player.addEventListener('trackschanged', function(){
+    if(audioFixed) return;
+    var langs = player.getAudioLanguages();
+    if(!langs \|\| !langs.length) return;
+    try{ player.selectAudioLanguage(langs[0]); audioFixed = true; }catch(_){}
+  });
+
+  var T = shaka.net.NetworkingEngine.RequestType;
+  player.getNetworkingEngine().registerRequestFilter(function(type, req){
+    req.headers["Referer"]    = "https\://www\.jiotv.com/";
+    req.headers["User-Agent"] = "Mozilla/5.0 (Linux; Android 11; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36";
+    req.headers["Cookie"]     = cookie;
+    if(type === T.MANIFEST \|\| type === T.SEGMENT)
+      req.uris = req.uris.map(function(u){ return withCookie(u, raw); });
+  });
+
+  var refreshing = false;
+  var retries = 0;
+  var lastTry = 0;
+  var started = false;
+  var stallTmr = null;
+  var _bufState = false;
+  var _lastCurr = 0;
+  var seekState = {active:false,wantsDvr:false,target:null,timer:null};
+
+  function clearStallTimer(){
+    if(stallTmr){ clearTimeout(stallTmr); stallTmr = null; }
+  }
+
+  function clearBuf(){
+    _bufState = false;
+    clearStallTimer();
+  }
+
+  function getSeekRange(){
+    try{
+      var range = player.seekRange();
+      if(range && isFinite(range.start) && isFinite(range.end) && range.end > range.start) return range;
+    }catch(_){}
+    return null;
+  }
+
+  function isDvrPosition(time){
+    var range = getSeekRange();
+    return !!range && isFinite(time) && time < range.end - 12;
+  }
+
+  function rememberPosition(){
+    var time = $vid.currentTime;
+    if(isDvrPosition(time)){
+      seekState.wantsDvr = true;
+      seekState.target = time;
+      return;
+    }
+    seekState.wantsDvr = false;
+    seekState.target = null;
+  }
+
+  function restoreDvrPosition(time){
+    var range = getSeekRange();
+    if(!range \|\| !isFinite(time)) return false;
+    var lower = Math.min(range.end - .25, range.start + .25);
+    var upper = Math.max(lower, range.end - .75);
+    var target = Math.min(Math.max(time, lower), upper);
+    try{
+      $vid.currentTime = target;
+      seekState.wantsDvr = true;
+      seekState.target = target;
+      return Math.abs(target - time) < 1;
+    }catch(_){
+      return false;
+    }
+  }
+
+  function bufferingMessage(){
+    return seekState.wantsDvr \|\| seekState.active ? "Loading Replay · Please Wait" : "Buffering · Fetching Segments";
+  }
+
+  function onBufResume(){
+    if(!_bufState) return;
+    var wasDvr = seekState.wantsDvr;
+    clearBuf();
+    if(!refreshing) toast(wasDvr ? "Replay · Playing Behind Live" : "On Air · Stream Active", wasDvr ? "ok" : "live", 2600);
+  }
+
+  function scheduleRecovery(delay){
+    clearStallTimer();
+    stallTmr = setTimeout(function(){
+      stallTmr = null;
+      if(!refreshing && started && !$vid.paused && !seekState.active) reload();
+    }, delay);
+  }
+
+  function unmuteOnce(){ $vid.muted = false; }
+  $pc.addEventListener("pointerdown", unmuteOnce, {capture:true,once:true});
+  $pc.addEventListener("click", unmuteOnce, {capture:true,once:true});
+  $pc.addEventListener("keydown", unmuteOnce, {capture:true,once:true});
+
+  function onSeeking(){
+    seekState.active = true;
+    if(seekState.timer) clearTimeout(seekState.timer);
+    rememberPosition();
+    clearStallTimer();
+    if(started && !$vid.paused){
+      _bufState = true;
+      toast(bufferingMessage(), "warn", 0);
+    }
+  }
+
+  function onSeeked(){
+    rememberPosition();
+    if(seekState.timer) clearTimeout(seekState.timer);
+    seekState.timer = setTimeout(function(){
+      seekState.active = false;
+      seekState.timer = null;
+      if(_bufState && started && !$vid.paused) scheduleRecovery(5000);
+    }, 7000);
+    if($vid.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA && !$vid.paused) onBufResume();
+  }
+
+  $vid.addEventListener("timeupdate", function(){
+    if($vid.paused \|\| $vid.ended \|\| !started \|\| refreshing) return;
+    var time = $vid.currentTime;
+    if(time > _lastCurr + .01){
+      _lastCurr = time;
+      onBufResume();
+    }
+  });
+
+  async function reload(){
+    var now = Date.now();
+    if(refreshing \|\| now - lastTry < 1500) return;
+    if(retries >= 5){ toast("Stream Unavailable · Max Retries Reached", "err", 0); return; }
+    rememberPosition();
+    var resumeAt = seekState.wantsDvr ? seekState.target : null;
+    refreshing = true;
+    lastTry = now;
+    retries++;
+    clearStallTimer();
+    toast(resumeAt !== null ? "Reconnecting Replay · Attempt " + retries + " Of 5" : "Reconnecting · Attempt " + retries + " Of 5", "warn", 0);
+    try{
+      var d = await loadData();
+      var fresh = d.channels.find(function(c){ return c.id === ch.id; });
+      if(!fresh) throw new Error("missing");
+      var freshKeys = buildClearKeys(fresh);
+      if(Object.keys(freshKeys).length === 0) throw new Error("no_keys");
+      cookie = fresh.cookie;
+      raw = rawCookie(cookie);
+      drmKeys = freshKeys;
+      url = fresh.stream_url;
+      audioFixed = false;
+      _bufState = false;
+      _lastCurr = 0;
+      player.configure(buildCfg());
+      await player.load(url, resumeAt === null ? undefined : resumeAt);
+      var restored = resumeAt === null ? false : restoreDvrPosition(resumeAt);
+      await $vid.play().catch(function(){});
+      retries = 0;
+      if(resumeAt !== null && !restored) toast("Replay Position Expired · Starting At Earliest Available", "ok", 4000);
+      else toast(resumeAt !== null ? "Replay · Resuming Selected Position" : "On Air · Stream Active", resumeAt !== null ? "ok" : "live", 4000);
+    }catch(_){
+      setTimeout(reload, Math.max(1700, Math.min(1000 \* Math.pow(2, retries - 1), 8000)));
+    }finally{
+      refreshing = false;
+    }
+  }
+
+  var RECOVERABLE = [1001,1002,1003,4012,6006,6007,7000,7001,7002];
+
+  player.addEventListener("error", function(ev){
+    var err = ev.detail;
+    var code = err && err.code;
+    if(RECOVERABLE.indexOf(code) !== -1){
+      _bufState = true;
+      toast(bufferingMessage(), "warn", 0);
+      if(!seekState.active && !stallTmr) scheduleRecovery(12000);
+    }else{
+      toast(shakaErrStr(err), "err", 6000);
+    }
+  });
+
+  try{
     setMsg("Loading Stream");
-    toast("Loading Stream · Please Wait","warn",0);
+    toast("Loading Stream · Please Wait", "warn", 0);
     await player.load(url);
     hideOverlay();
-    toast("Stream Ready · Tap Play","ok",5000);
-    $vid.addEventListener("playing",function(){toast("Live · Playing","live",2500);},{once:true});
-  }catch(err){
-    console.error("CRICKCAST playback error:",err);
-    errMsg("Unable to play this stream. Check that the source is authorized, reachable, and compatible with Shaka Player.");
+    toast("Ready · Tap Play To Start", "ok", 5000);
+  }catch(_){
+    hideOverlay();
+    toast("Connection Error · Retrying Now", "warn", 0);
+    setTimeout(reload, 1500);
+    return;
   }
-}
 
+  function onStall(){
+    if(refreshing \|\| $vid.paused) return;
+    _bufState = true;
+    toast(bufferingMessage(), "warn", 0);
+    if(!started \|\| seekState.active) return;
+    scheduleRecovery(12000);
+  }
+
+  function onPlaying(){
+    started = true;
+    if(!audioFixed){
+      var langs = player.getAudioLanguages();
+      if(langs && langs.length){
+        try{ player.selectAudioLanguage(langs[0]); audioFixed = true; }catch(_){}
+      }
+    }
+    onBufResume();
+  }
+
+  function onCanPlay(){
+    if(started && !_bufState) return;
+    if(started && !$vid.paused) onBufResume();
+  }
+
+  $vid.addEventListener("seeking", onSeeking);
+  $vid.addEventListener("seeked", onSeeked);
+  $vid.addEventListener("waiting", onStall);
+  $vid.addEventListener("stalled", onStall);
+  $vid.addEventListener("playing", onPlaying);
+  $vid.addEventListener("canplay", onCanPlay);
+  $vid.addEventListener("pause", function(){
+    if(!seekState.active) clearBuf();
+  });
+  $vid.addEventListener("error", function(){
+    if(!refreshing){
+      _bufState = true;
+      toast(bufferingMessage(), "warn", 0);
+      if(!seekState.active) scheduleRecovery(1500);
+    }
+  });
+
+  var resumeAfterVisibilityChange = false;
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){
+      resumeAfterVisibilityChange = started && !$vid.paused;
+      return;
+    }
+    setTimeout(function(){
+      if(resumeAfterVisibilityChange && started && $vid.paused && !refreshing) $vid.play().catch(function(){});
+      resumeAfterVisibilityChange = false;
+    }, 400);
+  });
+}
 
 async function main(){
   var id = getChId(), data;
@@ -549,18 +815,15 @@ async function main(){
     return;
   }
   if(!id){ renderList(data.channels); return; }
-  var ch = data.channels.find(function(c){ return String(c.id) === String(id); });
+  var ch = data.channels.find(function(c){ return c.id === id; });
   if(!ch){ errMsg("Channel Not Found."); return; }
-  document.title = (ch.name || "Live Channel") + " | CRICKCAST";
+  document.title = ch.name;
   await startPlayer(ch);
 }
-
 
 document.addEventListener("DOMContentLoaded", main);
 })();
 </script>
 
-
-<script data-cfasync="false" src="https://czernik.org/14/9257cb8aecd376479e5a3c70dd104d1f"></script>
 </body>
 </html>
